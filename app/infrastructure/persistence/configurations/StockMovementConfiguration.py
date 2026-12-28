@@ -1,11 +1,14 @@
-from config.config import Base,AutoIncUuid
+from app.infrastructure.config.config import Base,AutoIncUuid 
 from sqlalchemy.orm import Mapped,mapped_column,relationship
 from sqlalchemy import ForeignKey,Integer,String,DateTime
+from typing import TYPE_CHECKING
 import uuid,datetime
-from app.infrastructure.persistence.configurations.ProductSaleConfiguration import ProductSale
-from app.infrastructure.persistence.configurations.ProductVariantConfiguration import ProductVariant
+if TYPE_CHECKING:
+    from app.infrastructure.persistence.configurations.ProductSaleConfiguration import ProductSale
+    from app.infrastructure.persistence.configurations.ProductVariantConfiguration import ProductVariant
 
 class StockMovement(Base,AutoIncUuid):
+    __tablename__="StockMovements"
     VariantId: Mapped[uuid.UUID] = mapped_column(ForeignKey("ProductsVariants.Id"),nullable=False)
     ProductSaleId: Mapped[uuid.UUID] = mapped_column(ForeignKey("ProductsSales.Id"),nullable=False)
     Quantity:Mapped[int] = mapped_column(Integer,nullable=False)

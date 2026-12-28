@@ -2,11 +2,13 @@ from typing import List
 
 from sqlalchemy.orm import Mapped,mapped_column, relationship
 from sqlalchemy import String,Uuid,Boolean,ForeignKey,Numeric
+from typing import TYPE_CHECKING
 import decimal
-from app.infrastructure.persistence.configurations.SaleDetailConfiguration import SaleDetail
-from app.infrastructure.persistence.configurations.StockMovementConfiguration import StockMovement
+if TYPE_CHECKING:
+    from app.infrastructure.persistence.configurations.SaleDetailConfiguration import SaleDetail
+    from app.infrastructure.persistence.configurations.StockMovementConfiguration import StockMovement
 
-from config.config import Base,AutoIncUuid 
+from app.infrastructure.config.config import Base,AutoIncUuid 
 
 class ProductSale(Base,AutoIncUuid):
     __tablename__ = "ProductsSales"

@@ -2,12 +2,14 @@ from typing import List
 
 from sqlalchemy.orm import Mapped,mapped_column, relationship
 from sqlalchemy import String,Integer,Boolean,ForeignKey,Numeric
-from app.infrastructure.persistence.configurations.ProductConfiguration import Products
-from app.infrastructure.persistence.configurations.SaleDetailConfiguration import SaleDetail
-from app.infrastructure.persistence.configurations.StockMovementConfiguration import StockMovement
+from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+    from app.infrastructure.persistence.configurations.ProductConfiguration import Products
+    from app.infrastructure.persistence.configurations.SaleDetailConfiguration import SaleDetail
+    from app.infrastructure.persistence.configurations.StockMovementConfiguration import StockMovement
 
 import decimal,uuid
-from config.config import Base,AutoIncUuid 
+from app.infrastructure.config.config import Base,AutoIncUuid 
 
 class ProductVariant(Base,AutoIncUuid):
     __tablename__="ProductsVariants"

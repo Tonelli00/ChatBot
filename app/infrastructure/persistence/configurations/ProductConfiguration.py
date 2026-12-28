@@ -2,10 +2,13 @@ from typing import List
 
 from sqlalchemy.orm import Mapped,mapped_column, relationship
 from sqlalchemy import String,Uuid,Integer,Boolean,ForeignKey
-from app.infrastructure.persistence.configurations.ProductTypeConfiguration import ProductType
-from app.infrastructure.persistence.configurations.ProductVariantConfiguration import ProductVariant
+from typing import TYPE_CHECKING
+from app.infrastructure.config.config import Base,AutoIncUuid 
+if TYPE_CHECKING:
+    from app.infrastructure.persistence.configurations.ProductTypeConfiguration import ProductType
+    from app.infrastructure.persistence.configurations.ProductVariantConfiguration import ProductVariant
 
-from config.config import Base,AutoIncUuid 
+
 
 class Products(Base,AutoIncUuid):
     __tablename__= "Products"
