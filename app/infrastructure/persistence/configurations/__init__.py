@@ -1,0 +1,6 @@
+from app.infrastructure.persistence.configurations.ProductConfiguration import Products
+from app.infrastructure.persistence.configurations.ProductTypeConfiguration import ProductType
+from app.infrastructure.persistence.configurations.ProductVariantConfiguration import ProductVariant
+from app.infrastructure.persistence.configurations.SaleDetailConfiguration import SaleDetail
+from app.infrastructure.persistence.configurations.ProductSaleConfiguration import ProductSale
+from app.infrastructure.persistence.configurations.StockMovementConfiguration import StockMovement

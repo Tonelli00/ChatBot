@@ -1,8 +1,8 @@
-from uuid import UUID
+import uuid
 from datetime import datetime
 class StockMovement: 
-    def __init__(self,Id:UUID,VariantId:UUID,Quantity:int,Motive:str,Actor:str,CreatedAt:datetime,IdemponencyKey:str):
-        self.Id = Id
+    def __init__(self,Id:uuid.UUID | None,VariantId:uuid.UUID,Quantity:int,Motive:str,Actor:str,CreatedAt:datetime,IdemponencyKey:str):
+        self.Id = Id | None
         self.VariantId = VariantId
         self.Quantity = Quantity
         self.Motive = Motive
